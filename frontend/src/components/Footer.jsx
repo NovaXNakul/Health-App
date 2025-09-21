@@ -1,155 +1,57 @@
-import React from 'react';
-import { Link } from 'react-router-dom'; // Import Link from react-router-dom or your routing library
+import React from "react";
 
 const Footer = () => {
   return (
-    <footer className="  py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-2">
-            <Link
-              to="/"
-              className="text-3xl font-bold text-blue-400 mb-4 block font-['Pacifico']"
-            >
-              Jeevaloop
-            </Link>
-            <p className="text-gray-400 text-lg mb-6 max-w-md">
-              Empowering healthcare facilities with advanced digital solutions
-              for better patient care, streamlined operations, and enhanced
-              medical outcomes.
-            </p>
-            <div className="flex space-x-4">
-              {[
-                {
-                  icon: 'linkedin',
-                  href: 'https://www.linkedin.com/in/ankit1141/',
-                  color: 'text-blue-700 hover:text-blue-800',
-                },
-                {
-                  icon: 'github',
-                  href: 'https://github.com/Ankit1141192',
-                  color: 'text-gray-800 hover:text-gray-900 dark:text-white dark:hover:text-gray-300',
-                },
-                {
-                  icon: 'twitter',
-                  href: 'https://x.com/ankitk09773',
-                  color: 'text-blue-500 hover:text-blue-600',
-                },
-                {
-                  icon: 'instagram',
-                  href: 'https://www.instagram.com/mr__unique_ankitkumar4954/',
-                  color: 'text-pink-600 hover:text-pink-700',
-                },
-                {
-                  icon: 'mail',
-                  href: 'mailto:jeevaloop@gmail.com',
-                  color: 'text-red-500 hover:text-red-600',
-                },
-              ].map(social => (
-                <a
-                  key={social.icon}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`w-10 h-10 flex items-center justify-center rounded-full transition-colors duration-200 cursor-pointer ${social.color}`}
-                // no bg color class here, just text colors
-                >
-                  <i
-                    className={`ri-${social.icon}-${social.icon === 'github' ? 'fill' : 'line'} text-xl`}
-                    aria-hidden="true"
-                  ></i>
-                </a>
-              ))}
-            </div>
-
-          </div>
-
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Platform</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  to="/dashboard"
-                  className="text-gray-400 hover:text-black transition-colors duration-200 cursor-pointer"
-                >
-                  Dashboard
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/patients"
-                  className="text-gray-400 hover:text-black transition-colors duration-200 cursor-pointer"
-                >
-                  Patient Records
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/appointments"
-                  className="text-gray-400 hover:text-white transition-colors duration-200 cursor-pointer"
-                >
-                  Appointments
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/analytics"
-                  className="text-gray-400 hover:text-white transition-colors duration-200 cursor-pointer"
-                >
-                  Analytics
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-semibold mb-4">Support</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  to="/help-center"
-                  className="text-gray-400 hover:text-white transition-colors duration-200 cursor-pointer"
-                >
-                  Help Center
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/privacy-policy"
-                  className="text-gray-400 hover:text-white transition-colors duration-200 cursor-pointer"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/terms-of-service"
-                  className="text-gray-400 hover:text-white transition-colors duration-200 cursor-pointer"
-                >
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/contact-support"
-                  className="text-gray-400 hover:text-white transition-colors duration-200 cursor-pointer"
-                >
-                  Contact Support
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="border-t border-gray-800 mt-12 pt-8 text-center">
-          <p className="text-gray-400 text-center text-sm mt-4">
-            © 2025 Jeevaloop. All rights reserved. Developed with{' '}
-            <span role="img" aria-label="heart" className="text-red-500">
-              ❤️
-            </span>{' '}
-            by Ankit Kumar.
+    <footer className="bg-gray-900 text-gray-200 py-10 px-6 md:px-16 lg:px-24 xl:px-32">
+      <style>
+        {`
+          .footer-title {
+            font-family: 'Poppins', sans-serif;
+          }
+          .footer-text {
+            font-family: 'Poppins', sans-serif;
+          }
+        `}
+      </style>
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+        {/* Brand */}
+        <div className="md:col-span-1">
+          <h2 className="text-2xl font-bold text-teal-400 footer-title">
+            HealthApp
+          </h2>
+          <p className="mt-2 text-gray-400 footer-text text-sm md:text-base max-w-sm mx-auto md:mx-0">
+            Empowering families with smart digital health solutions for
+            coordinated care, seamless scheduling, and proactive wellness
+            management.
           </p>
         </div>
+
+        {/* Platform (not clickable anymore) */}
+        <div>
+          <h3 className="text-lg font-semibold mb-3 footer-title">Platform</h3>
+          <ul className="space-y-2 text-gray-400 footer-text text-sm md:text-base">
+            <li>Dashboard</li>
+            <li>Patient Records</li>
+            <li>Appointments</li>
+            <li>Analytics</li>
+          </ul>
+        </div>
+
+        {/* Support (not clickable anymore) */}
+        <div>
+          <h3 className="text-lg font-semibold mb-3 footer-title">Support</h3>
+          <ul className="space-y-2 text-gray-400 footer-text text-sm md:text-base">
+            <li>Help Center</li>
+            <li>Privacy Policy</li>
+            <li>Terms of Service</li>
+            <li>Contact Support</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Bottom line */}
+      <div className="mt-8 border-t border-gray-700 pt-4 text-center text-gray-500 text-sm footer-text">
+        © {new Date().getFullYear()} HealthApp — All rights reserved.
       </div>
     </footer>
   );

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
-import styled from 'styled-components';
 import show from "../assets/show.svg";
 import unshow from "../assets/disable.svg";
 
@@ -16,176 +15,27 @@ const FloatingLabelInput = ({
   onRightIconClick,
   ...rest
 }) => (
-  <StyledWrapper>
-    <div className="container">
-      <input
-        required={required}
-        type={type}
-        name={name}
-        className="input"
-        value={value}
-        onChange={onChange}
-        autoComplete="off"
-        {...rest}
-      />
-      <label className="label">{label}</label>
-      {rightIcon && (
-        <span className="icon" onClick={onRightIconClick}>
-          {rightIcon}
-        </span>
-      )}
-    </div>
-  </StyledWrapper>
+  <div className="relative mb-6">
+    <input
+      required={required}
+      type={type}
+      name={name}
+      className="block w-full h-12 bg-white border border-gray-300 rounded-lg px-4 pt-4 pb-1 text-gray-800 focus:outline-none focus:border-teal-500 peer"
+      value={value}
+      onChange={onChange}
+      autoComplete="off"
+      {...rest}
+    />
+    <label className="absolute top-3 left-4 text-gray-500 text-base transition-all duration-300 peer-focus:text-teal-500 peer-focus:text-sm peer-focus:-top-2 peer-focus:bg-white peer-focus:px-1 peer-valid:text-sm peer-valid:-top-2 peer-valid:bg-white peer-valid:px-1">
+      {label}
+    </label>
+    {rightIcon && (
+      <span className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer z-10" onClick={onRightIconClick}>
+        {rightIcon}
+      </span>
+    )}
+  </div>
 );
-
-const StyledWrapper = styled.div`
-  .container {
-    position: relative;
-    color: white;
-    margin-bottom: 1.5rem;
-  }
-
-  .container .label {
-    font-size: 15px;
-    position: absolute;
-    top: 13px;
-    left: 10px;
-    transition: 0.3s;
-    pointer-events: none;
-    color: #fff;
-    background: #091732;
-    padding: 0 4px;
-  }
-
-  .input {
-    width: 100%;
-    height: 45px;
-    border: none;
-    outline: none;
-    padding: 0 40px 0 10px;
-    border-radius: 6px;
-    color: #fff;
-    font-size: 15px;
-    background-color: transparent;
-    box-shadow: 3px 3px 10px rgba(0, 0, 0, 1),
-      -1px -1px 6px rgba(255, 255, 255, 0.4);
-    background: #091732;
-  }
-
-  .input:focus {
-    border: 2px solid #4682fa;
-  }
-
-  .container .input:valid ~ .label,
-  .container .input:focus ~ .label {
-    top: -8px;
-    font-size: 13px;
-    color: #90caf9;
-  }
-
-  .icon {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    cursor: pointer;
-    z-index: 2;
-  }
-`;
-
-const ResetPasswordWrapper = styled.div`
-  min-height: 90vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  // background: #dbe9fd;
-
-  form {
-    background: #091732;
-    padding: 2rem;
-    border-radius: 1rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    width: 100%;
-    max-width: 400px;
-    color: #cbd5e1;
-  }
-
-  h2 {
-    font-size: 2rem;
-    font-weight: 600;
-    text-align: center;
-    margin-bottom: 2rem;
-    color: #90caf9;
-  }
-
-  /* Enhanced Button Styling */
-  button {
-    width: 100%;
-    background: transparent;
-    color: #fff;
-    font-size: 17px;
-    text-transform: uppercase;
-    font-weight: 600;
-    border: none;
-    padding: 20px 30px;
-    cursor: pointer;
-    perspective: 30rem;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.308);
-    position: relative;
-    overflow: hidden;
-    margin-top: 1rem;
-  }
-
-  button::before {
-    content: "";
-    display: block;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    border-radius: 10px;
-    background: linear-gradient(
-      320deg,
-      rgba(0, 140, 255, 0.678),
-      rgba(128, 0, 128, 0.308)
-    );
-    z-index: 1;
-    transition: background 0.3s;
-  }
-
-  button:hover::before {
-    animation: rotate 1s;
-    transition: all 0.5s;
-    background: linear-gradient(
-      320deg,
-      rgba(0, 140, 255, 0.9),
-      rgba(128, 0, 128, 0.6)
-    );
-  }
-
-  button span {
-    position: relative;
-    z-index: 2;
-  }
-
-  @keyframes rotate {
-    0% {
-      transform: rotateY(180deg);
-    }
-    100% {
-      transform: rotateY(360deg);
-    }
-  }
-
-  p.message {
-    margin-top: 1rem;
-    text-align: center;
-    font-size: 0.875rem;
-    color: #f87171;
-  }
-`;
 
 const ResetPassword = () => {
   const { token } = useParams();
@@ -213,9 +63,21 @@ const ResetPassword = () => {
   };
 
   return (
-    <ResetPasswordWrapper>
-      <form onSubmit={handleReset}>
-        <h2>Reset Password</h2>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 contact-section-bg">
+      <style>
+        {`
+        .contact-section-bg {
+          background-color: #e0f2f1;
+          background-image:
+              linear-gradient(rgba(255,255,255,0.6) 2px, transparent 2px),
+              linear-gradient(90deg, rgba(255,255,255,0.6) 2px, transparent 2px);
+          background-size: 40px 40px;
+          background-blend-mode: overlay;
+        }
+        `}
+      </style>
+      <form onSubmit={handleReset} className="bg-white p-8 md:p-12 rounded-2xl shadow-xl w-full max-w-md">
+        <h2 className="text-4xl font-semibold text-center mb-2 text-gray-800">Reset Password</h2>
 
         <FloatingLabelInput
           type={showPassword1 ? 'text' : 'password'}
@@ -228,7 +90,7 @@ const ResetPassword = () => {
             <img
               src={showPassword1 ? show : unshow}
               alt={showPassword1 ? 'Hide password' : 'Show password'}
-              style={{ width: 24, height: 24 }}
+              className="w-6 h-6"
             />
           }
           onRightIconClick={() => setShowPassword1((v) => !v)}
@@ -245,19 +107,19 @@ const ResetPassword = () => {
             <img
               src={showPassword2 ? show : unshow}
               alt={showPassword2 ? 'Hide password' : 'Show password'}
-              style={{ width: 24, height: 24 }}
+              className="w-6 h-6"
             />
           }
           onRightIconClick={() => setShowPassword2((v) => !v)}
         />
 
-        <button type="submit">
-          <span>Reset Password</span>
+        <button type="submit" className="w-full bg-teal-500 text-white font-semibold py-3 rounded-xl hover:bg-teal-600 transition-colors">
+          Reset Password
         </button>
 
-        {message && <p className="message">{message}</p>}
+        {message && <p className="text-center text-sm font-medium mt-4 text-red-500">{message}</p>}
       </form>
-    </ResetPasswordWrapper>
+    </div>
   );
 };
 

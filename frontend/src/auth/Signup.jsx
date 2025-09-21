@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
-import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
+import axios from 'axios';
 import show from "../assets/show.svg";
 import unshow from "../assets/disable.svg";
 
@@ -15,197 +14,44 @@ const FloatingLabelInput = ({
   required = false,
   rightIcon,
   onRightIconClick,
-  as, // allow 'select' as well
+  as,
   children,
   ...rest
 }) => (
-  <StyledWrapper>
-    <div className="container">
-      {as === 'select' ? (
-        <select
-          required={required}
-          name={name}
-          className="input"
-          value={value}
-          onChange={onChange}
-          {...rest}
-        >
-          {children}
-        </select>
-      ) : (
-        <input
-          required={required}
-          type={type}
-          name={name}
-          className="input"
-          value={value}
-          onChange={onChange}
-          autoComplete="off"
-          {...rest}
-        />
-      )}
-      <label className="label">{label}</label>
-      {rightIcon && !as &&
-        <span className="icon" onClick={onRightIconClick}>
-          {rightIcon}
-        </span>
-      }
-    </div>
-  </StyledWrapper>
-);
-
-const StyledWrapper = styled.div`
-  .container {
-    position: relative;
-    color: white;
-    margin-bottom: 1.5rem;
-  }
-
-  .container .label {
-    font-size: 15px;
-    position: absolute;
-    top: 13px;
-    left: 10px;
-    transition: 0.3s;
-    pointer-events: none;
-    color: #fff;
-    background: #091732;
-    padding: 0 4px;
-  }
-
-  .input {
-    width: 100%;
-    height: 45px;
-    border: none;
-    outline: none;
-    padding: 0 40px 0 10px;
-    border-radius: 6px;
-    color: #fff;
-    font-size: 15px;
-    background: #091732;
-    background-color: transparent;
-    box-shadow: 3px 3px 10px rgba(0, 0, 0, 1),
-      -1px -1px 6px rgba(255, 255, 255, 0.4);
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-  }
-
-  .container select.input {
-    padding-right: 35px; /* space for custom arrow */
-    cursor: pointer;
-  }
-
-  /* Custom arrow for select */
-  .container select.input::-ms-expand {
-    display: none; /* hide default arrow in IE */
-  }
-  .container select.input {
-    background-image:
-      linear-gradient(45deg, transparent 50%, #cbd5e1 50%),
-      linear-gradient(135deg, #cbd5e1 50%, transparent 50%),
-      linear-gradient(to right, #091732, #091732);
-    background-position:
-      calc(100% - 20px) calc(50% - 3px),
-      calc(100% - 15px) calc(50% - 3px),
-      100% 0;
-    background-size: 5px 5px, 5px 5px;
-    background-repeat: no-repeat;
-  }
-
-  .input:focus {
-    border: 2px solid #4682fa;
-  }
-
-  .container .input:valid ~ .label,
-  .container .input:focus ~ .label {
-    top: -8px;
-    font-size: 13px;
-    color: #90caf9;
-  }
-
-  .icon {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    cursor: pointer;
-    z-index: 2;
-  }
-
-  /* Style options to match card bg and text */
-  select option {
-    background-color: #091732 !important;
-    color: #cbd5e1 !important;
-  }
-`;
-
-const CardWrapper = styled.div`
-  min-height: 95vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  // background: linear-gradient(135deg, #dbe9fd 0%, #bad2fa 100%);
-
-  .card {
-    background: #091732;
-    padding: 2rem;
-    border-radius: 1rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.23);
-    width: 100%;
-    max-width: 430px;
-    color: #cbd5e1;
-  }
-
-  h2 {
-    font-size: 2rem;
-    font-weight: 600;
-    text-align: center;
-    margin-bottom: 1.5rem;
-    color: #90caf9;
-  }
-
-  .subtitle {
-    text-align: center;
-    color: #b6c5e2;
-    margin-bottom: 1.8rem;
-    font-size: 1rem;
-  }
-
-  button {
-    width: 100%;
-    background-color: #3b82f6;
-    color: white;
-    font-weight: 600;
-    padding: 0.75rem 0;
-    border: none;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    font-size: 1rem;
-    transition: background-color 0.2s ease;
-
-    &:hover {
-      background-color: #2563eb;
+  <div className="relative mb-6">
+    {as === 'select' ? (
+      <select
+        required={required}
+        name={name}
+        className="block w-full h-12 bg-white border border-gray-300 rounded-lg px-4 pt-4 pb-1 text-gray-800 focus:outline-none focus:border-teal-500 peer appearance-none"
+        value={value}
+        onChange={onChange}
+        {...rest}
+      >
+        {children}
+      </select>
+    ) : (
+      <input
+        required={required}
+        type={type}
+        name={name}
+        className="block w-full h-12 bg-white border border-gray-300 rounded-lg px-4 pt-4 pb-1 text-gray-800 focus:outline-none focus:border-teal-500 peer"
+        value={value}
+        onChange={onChange}
+        autoComplete="off"
+        {...rest}
+      />
+    )}
+    <label className="absolute top-3 left-4 text-gray-500 text-base transition-all duration-300 peer-focus:text-teal-500 peer-focus:text-sm peer-focus:-top-2 peer-focus:bg-white peer-focus:px-1 peer-valid:text-sm peer-valid:-top-2 peer-valid:bg-white peer-valid:px-1">
+      {label}
+    </label>
+    {rightIcon && !as &&
+      <span className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer z-10" onClick={onRightIconClick}>
+        {rightIcon}
+      </span>
     }
-  }
-
-  .login-text {
-    text-align: center;
-    font-size: 0.9rem;
-    color: #cbd5e1;
-    margin-top: 1.2rem;
-  }
-
-  .login-text a {
-    color: #3b82f6;
-    text-decoration: none;
-    font-weight: 500;
-  }
-
-  .login-text a:hover {
-    text-decoration: underline;
-  }
-`;
+  </div>
+);
 
 const Signup = () => {
   const [formData, setFormData] = useState({
@@ -242,11 +88,23 @@ const Signup = () => {
   };
 
   return (
-    <CardWrapper>
-      <div className="card">
-        <h2>Create an Account</h2>
-        <div className="subtitle">
-          Join our <span style={{ color: '#3b82f6', fontWeight: 600 }}>healthcare platform</span> to connect with doctors, nurses, and patients.
+    <div className="min-h-screen flex items-center justify-center contact-section-bg">
+      <style>
+        {`
+        .contact-section-bg {
+          background-color: #e0f2f1;
+          background-image:
+              linear-gradient(rgba(255,255,255,0.6) 2px, transparent 2px),
+              linear-gradient(90deg, rgba(255,255,255,0.6) 2px, transparent 2px);
+          background-size: 40px 40px;
+          background-blend-mode: overlay;
+        }
+        `}
+      </style>
+      <div className="bg-white p-8 md:p-12 rounded-2xl shadow-xl w-full max-w-md">
+        <h2 className="text-4xl font-semibold text-center mb-2 text-gray-800">Create an Account</h2>
+        <div className="text-center text-gray-600 mb-8">
+          Join our <span className="text-teal-500 font-semibold">healthcare platform</span> to connect with doctors, nurses, and patients.
         </div>
         <form onSubmit={handleSubmit}>
 
@@ -279,7 +137,7 @@ const Signup = () => {
               <img
                 src={showPassword ? show : unshow}
                 alt={showPassword ? "Hide password" : "Show password"}
-                style={{ width: 24, height: 24 }}
+                className="w-6 h-6"
               />
             }
             onRightIconClick={togglePasswordVisibility}
@@ -294,21 +152,25 @@ const Signup = () => {
             required
           >
             <option value="doctor">Doctor</option>
-            <option value="nurse">Nurse</option>
-            <option value="admin">Administrator</option>
+            <option value="caregiver">Care Giver</option>
             <option value="patient">Patient</option>
           </FloatingLabelInput>
 
-          <button type="submit">Sign Up</button>
+          <button type="submit" className="w-full bg-teal-500 text-white font-semibold py-3 rounded-xl hover:bg-teal-600 transition-colors">
+            Sign Up
+          </button>
 
-          <div className="login-text">
+          <div className="text-center text-gray-600 mt-6">
             Already have an account?{' '}
-            <Link to="/login">Sign in</Link>
+            <Link to="/login" className="text-teal-600 font-medium hover:underline">
+              Sign in
+            </Link>
           </div>
         </form>
       </div>
-    </CardWrapper>
+    </div>
   );
 };
 
 export default Signup;
+

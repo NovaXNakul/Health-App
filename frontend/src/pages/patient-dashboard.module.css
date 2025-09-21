@@ -1,0 +1,137 @@
+/* Patient Dashboard Specific Styles */
+.dashboard {
+  --dashboard-background: #ffffff;
+  --dashboard-foreground: #374151;
+  --dashboard-card: #f8fafc;
+  --dashboard-card-foreground: #374151;
+  --dashboard-popover: #ffffff;
+  --dashboard-popover-foreground: #374151;
+  --dashboard-primary: #10b981;
+  --dashboard-primary-foreground: #ffffff;
+  --dashboard-secondary: #1f2937;
+  --dashboard-secondary-foreground: #ffffff;
+  --dashboard-muted: #f8fafc;
+  --dashboard-muted-foreground: #374151;
+  --dashboard-accent: #10b981;
+  --dashboard-accent-foreground: #ffffff;
+  --dashboard-destructive: #ea580c;
+  --dashboard-destructive-foreground: #ffffff;
+  --dashboard-border: #d1d5db;
+  --dashboard-input: #ffffff;
+  --dashboard-ring: #10b981;
+  --dashboard-chart-1: #10b981;
+  --dashboard-chart-2: #059669;
+  --dashboard-chart-3: #047857;
+  --dashboard-chart-4: #4b5563;
+  --dashboard-chart-5: #374151;
+  --dashboard-radius: 0.5rem;
+  --dashboard-sidebar: #f8fafc;
+  --dashboard-sidebar-foreground: #374151;
+  --dashboard-sidebar-primary: #10b981;
+  --dashboard-sidebar-primary-foreground: #ffffff;
+  --dashboard-sidebar-accent: #059669;
+  --dashboard-sidebar-accent-foreground: #ffffff;
+  --dashboard-sidebar-border: #d1d5db;
+  --dashboard-sidebar-ring: #10b981;
+}
+
+.dashboard.dark {
+  --dashboard-background: #0f172a;
+  --dashboard-foreground: #f1f5f9;
+  --dashboard-card: #1e293b;
+  --dashboard-card-foreground: #f1f5f9;
+  --dashboard-popover: #1e293b;
+  --dashboard-popover-foreground: #f1f5f9;
+  --dashboard-primary: #10b981;
+  --dashboard-primary-foreground: #ffffff;
+  --dashboard-secondary: #334155;
+  --dashboard-secondary-foreground: #f1f5f9;
+  --dashboard-muted: #334155;
+  --dashboard-muted-foreground: #94a3b8;
+  --dashboard-accent: #10b981;
+  --dashboard-accent-foreground: #ffffff;
+  --dashboard-destructive: #ea580c;
+  --dashboard-destructive-foreground: #ffffff;
+  --dashboard-border: #334155;
+  --dashboard-input: #1e293b;
+  --dashboard-ring: #10b981;
+  --dashboard-chart-1: #10b981;
+  --dashboard-chart-2: #059669;
+  --dashboard-chart-3: #047857;
+  --dashboard-chart-4: #64748b;
+  --dashboard-chart-5: #475569;
+  --dashboard-sidebar: #1e293b;
+  --dashboard-sidebar-foreground: #f1f5f9;
+  --dashboard-sidebar-primary: #10b981;
+  --dashboard-sidebar-primary-foreground: #ffffff;
+  --dashboard-sidebar-accent: #059669;
+  --dashboard-sidebar-accent-foreground: #ffffff;
+  --dashboard-sidebar-border: #334155;
+  --dashboard-sidebar-ring: #10b981;
+}
+
+/* Apply dashboard-specific colors */
+.dashboard {
+  background-color: var(--dashboard-background);
+  color: var(--dashboard-foreground);
+}
+
+.dashboard .bg-card {
+  background-color: var(--dashboard-card);
+  color: var(--dashboard-card-foreground);
+}
+
+.dashboard .bg-sidebar {
+  background-color: var(--dashboard-sidebar);
+  color: var(--dashboard-sidebar-foreground);
+}
+
+.dashboard .border-sidebar-border {
+  border-color: var(--dashboard-sidebar-border);
+}
+
+.dashboard .bg-primary {
+  background-color: var(--dashboard-primary);
+  color: var(--dashboard-primary-foreground);
+}
+
+.dashboard .text-primary-foreground {
+  color: var(--dashboard-primary-foreground);
+}
+
+.dashboard .text-sidebar-foreground {
+  color: var(--dashboard-sidebar-foreground);
+}
+
+.dashboard .hover\:bg-sidebar-accent:hover {
+  background-color: var(--dashboard-sidebar-accent);
+  color: var(--dashboard-sidebar-accent-foreground);
+}
+
+.dashboard .border-border {
+  border-color: var(--dashboard-border);
+}
+
+.dashboard .text-foreground {
+  color: var(--dashboard-foreground);
+}
+
+.dashboard .text-muted-foreground {
+  color: var(--dashboard-muted-foreground);
+}
+
+.dashboard .bg-muted {
+  background-color: var(--dashboard-muted);
+}
+
+.dashboard .bg-input {
+  background-color: var(--dashboard-input);
+}
+
+.dashboard .focus\:ring-ring:focus {
+  --tw-ring-color: var(--dashboard-ring);
+}
+
+.dashboard .hover\:bg-muted:hover {
+  background-color: var(--dashboard-muted);
+}

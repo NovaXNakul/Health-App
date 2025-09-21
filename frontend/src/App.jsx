@@ -12,6 +12,11 @@ import Appointments from "./pages/Appointments.jsx";
 import Patients from "./pages/Patients.jsx";
 import Contact from "./pages/Contact.jsx";
 import Footer from "./components/Footer.jsx";
+import PatientDashboard from "./pages/patientdashboard";
+import MedicationReminders from "./pages/MedicationReminders";
+import FamilyNotifications from "./pages/FamilyNotifications";
+import WellnessCompliance from "./pages/WellnessCompliance";
+import PersonalizedInsights from "./pages/PersonalizedInsights";
 
 function App() {
   return (
@@ -19,39 +24,95 @@ function App() {
       <Router>
         <Navbar />
         <Routes>
+          {/* public auth routes */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Signup />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password/token" element={<ResetPassword />} />
-          <Route path="/dashboard" element={
-            <PrivateRoute>
-              <Dashboard />
-            </PrivateRoute>
-          } />
+          <Route path="/patientdashboard" element={<PatientDashboard />} />
+ 
 
-          <Route path="/appointments" element={
-            <PrivateRoute>
-              <Appointments />
-            </PrivateRoute>
-          } />
-          <Route path="/patients" element={
-            <PrivateRoute>
-              <Patients />
-            </PrivateRoute>
-          } />
-          <Route path="/contact" element={
-            <PrivateRoute>
-              <Contact />
-            </PrivateRoute>
-          } />
-          <Route path="/" element={
-            <PrivateRoute>
-              <Home />
-            </PrivateRoute>
-          } />
-          
+          {/* protected routes */}
+          <Route
+            path="/dashboard"
+            element={
+              <PrivateRoute>
+                <Dashboard />
+              </PrivateRoute>
+            }
+          />
+
+          <Route
+            path="/appointments"
+            element={
+              <PrivateRoute>
+                <Appointments />
+              </PrivateRoute>
+            }
+          />
+
+          <Route
+            path="/patients"
+            element={
+              <PrivateRoute>
+                <Patients />
+              </PrivateRoute>
+            }
+          />
+
+          {/* 🔥 new feature pages */}
+          <Route
+            path="/medication-reminders"
+            element={
+              <PrivateRoute>
+                <MedicationReminders />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/family-notifications"
+            element={
+              <PrivateRoute>
+                <FamilyNotifications />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/wellness-compliance"
+            element={
+              <PrivateRoute>
+                <WellnessCompliance />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/personalized-insights"
+            element={
+              <PrivateRoute>
+                <PersonalizedInsights />
+              </PrivateRoute>
+            }
+          />
+
+          <Route
+            path="/contact"
+            element={
+              <PrivateRoute>
+                <Contact />
+              </PrivateRoute>
+            }
+          />
+
+          <Route
+            path="/"
+            element={
+              <PrivateRoute>
+                <Home />
+              </PrivateRoute>
+            }
+          />
         </Routes>
-        <Footer/>
+        <Footer />
       </Router>
     </AuthProvider>
   );
